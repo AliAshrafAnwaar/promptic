@@ -1,59 +1,213 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Promptic ✨
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Transform your rough website ideas into detailed, actionable prompts ready to use with any AI coding assistant.
 
-## About Laravel
+![Promptic Screenshot](docs/screenshot.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Promptic is a web application that helps users turn vague website ideas into comprehensive, build-ready prompts. Simply describe your website concept in a few words, select an AI model, and get back a detailed specification you can paste directly into tools like Cursor, GitHub Copilot, or any AI coding assistant.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Features
 
-## Learning Laravel
+- **AI-Powered Enhancement**: Leverages multiple AI providers (OpenAI, Anthropic, Google, DeepSeek) to improve prompts
+- **Model Selection**: Choose from various AI models based on your preference
+- **Beautiful UI**: Modern, dark-themed interface built with shadcn/ui and Tailwind CSS
+- **Copy to Clipboard**: One-click copy of improved prompts
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend**: Laravel 12 with PHP 8.2+
+- **Frontend**: React 18 with Inertia.js
+- **UI Components**: shadcn/ui
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **Database**: MySQL/SQLite
 
-## Laravel Sponsors
+## Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Prerequisites
 
-### Premium Partners
+- PHP 8.2 or higher
+- Composer
+- Node.js 18+ and npm
+- MySQL or SQLite
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Setup Steps
 
-## Contributing
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/promptic.git
+   cd promptic
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install PHP dependencies**
+   ```bash
+   composer install
+   ```
 
-## Code of Conduct
+3. **Install Node.js dependencies**
+   ```bash
+   npm install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. **Environment setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## Security Vulnerabilities
+5. **Configure database (PostgreSQL)**
+   
+   Edit `.env` file with your database credentials:
+   ```env
+   DB_CONNECTION=pgsql
+   DB_HOST=127.0.0.1
+   DB_PORT=5432
+   DB_DATABASE=promptic
+   DB_USERNAME=postgres
+   DB_PASSWORD=your_postgres_password
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   If you're still setting up your DB, keep sessions/cache off the database:
+   ```env
+   SESSION_DRIVER=file
+   CACHE_STORE=file
+   QUEUE_CONNECTION=sync
+   ```
+
+6. **Configure AI API Keys**
+   
+   Add your AI provider API keys to `.env`:
+   ```env
+   OPENAI_API_KEY=your-openai-key
+   ANTHROPIC_API_KEY=your-anthropic-key
+   GOOGLE_API_KEY=your-google-key
+   DEEPSEEK_API_KEY=your-deepseek-key
+   ```
+
+7. **Run migrations and seed database**
+   ```bash
+   php artisan migrate --seed
+   ```
+
+8. **Build frontend assets**
+   ```bash
+   npm run build
+   ```
+
+9. **Start the development server**
+   ```bash
+   php artisan serve
+   ```
+
+   Visit `http://localhost:8000` in your browser.
+
+### Development Mode
+
+For development with hot reloading:
+
+```bash
+# Terminal 1: Start Laravel server
+php artisan serve
+
+# Terminal 2: Start Vite dev server
+npm run dev
+```
+
+## Project Structure
+
+```
+promptic/
+├── app/
+│   ├── Http/Controllers/Api/
+│   │   └── PromptController.php    # API endpoints
+│   ├── Models/
+│   │   ├── AiProvider.php          # AI provider model
+│   │   ├── AiModel.php             # AI model configuration
+│   │   └── PromptImprovement.php   # Prompt history
+│   └── Services/
+│       └── AiService.php           # AI API integration
+├── database/
+│   ├── migrations/                 # Database schema
+│   └── seeders/
+│       └── AiProviderSeeder.php    # Default AI providers/models
+├── resources/js/
+│   ├── components/ui/              # shadcn/ui components
+│   └── Pages/
+│       └── Welcome.jsx             # Main landing page
+└── routes/
+    └── api.php                     # API routes
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/models` | Get available AI models |
+| POST | `/api/improve-prompt` | Submit prompt for improvement |
+
+### Improve Prompt Request
+
+```json
+{
+  "prompt": "I want a portfolio site for a photographer",
+  "model_id": 5
+}
+```
+
+### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "original_prompt": "I want a portfolio site for a photographer",
+    "improved_prompt": "Build a professional photography portfolio website...",
+    "model": {
+      "id": 5,
+      "name": "Claude 3.5 Haiku",
+      "provider": "Anthropic"
+    }
+  }
+}
+```
+
+## Supported AI Models
+
+| Provider | Models |
+|----------|--------|
+| OpenAI | GPT-4o, GPT-4o Mini, GPT-4 Turbo |
+| Anthropic | Claude 3.5 Sonnet, Claude 3.5 Haiku (default), Claude 3 Opus |
+| Google | Gemini 2.0 Flash, Gemini 1.5 Pro, Gemini 1.5 Flash |
+| DeepSeek | DeepSeek Chat, DeepSeek Reasoner |
+
+## How It Works
+
+1. **User Input**: User enters a rough website idea in the textarea
+2. **Model Selection**: User optionally selects an AI model (defaults to Claude 3.5 Haiku)
+3. **API Request**: Frontend sends the prompt to `/api/improve-prompt`
+4. **AI Processing**: Backend sends the prompt to the selected AI provider with a specialized system prompt
+5. **Response**: AI returns a detailed, structured prompt specification
+6. **Display**: User sees the improved prompt and can copy it to clipboard
+
+## System Prompt
+
+The AI is instructed to:
+- Clarify the website's purpose
+- Define target audience
+- Specify key features
+- Suggest appropriate tech stack
+- Describe visual style and UI approach
+- Structure main pages/sections
+- Include technical requirements (performance, responsiveness, accessibility)
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
